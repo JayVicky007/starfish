@@ -25,16 +25,16 @@ export default async function WritePage() {
           </Link>
           <div className="flex items-center gap-1.5 text-xs font-bold text-accent uppercase tracking-wider bg-accent/5 px-2.5 py-1 rounded-full border border-accent/20">
             <Terminal size={12} />
-            <span>Starfish Author Sandbox</span>
+            <span>Write an article</span>
           </div>
         </div>
 
         <div className="space-y-2">
           <h1 className="text-3xl font-black tracking-tight sm:text-4xl flex items-center gap-2">
-            <FileEdit className="text-accent" /> Compose Technical Publication
+            <FileEdit className="text-accent" /> Write an article
           </h1>
           <p className="text-sm text-text-muted">
-            Draft a systematic review or structure a deep-dive module. Your formatting choices persist asynchronously via background cycles.
+            Create an article or save a draft to finish later. Drafts are saved automatically.
           </p>
         </div>
 

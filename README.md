@@ -1,9 +1,8 @@
-# Starfish Editorial Starter
+# Editorial Starter
 
-Starfish is a downloadable starter project for developers who want to build on
-an example editorial application. It uses Next.js, Supabase, and Tiptap. The
-repository includes working application features, but it is a starting point,
-not a certified or production-vetted service.
+A downloadable starter project for developers who want to build an editorial
+application with Next.js, Supabase, and Tiptap. It includes working features,
+but is a starting point, not a certified or production-vetted service.
 
 ## Included
 
@@ -31,7 +30,7 @@ and test them against their own requirements before launch.
 
 ## Requirements
 
-- Node.js 22 or later.
+- Node.js 22.12 or later.
 - npm.
 - A Supabase project.
 
@@ -96,16 +95,27 @@ and test them against their own requirements before launch.
 
 ## Optional Supabase Free inactivity keepalive
 
-The Vercel production deployment includes a daily cron that makes one
-read-only request for a published post through Supabase's public API. The query
-uses the public key and existing row-level security policy; it does not use the
-service-role key. The endpoint requires a `CRON_SECRET`, which Vercel sends in
-the `Authorization` header when invoking the cron.
+The daily Vercel cron is **off by default**. If you choose to try to keep a
+Supabase Free project active, add this `crons` entry to `vercel.json`:
 
-Before deploying, add a strong, random `CRON_SECRET` value to the Vercel
-project's **Production** environment variables. Vercel cron jobs run only for
-production deployments. Vercel Hobby allows at most one cron invocation per
-day, with up to 59 minutes of timing variation. See Vercel's
+```json
+{
+  "crons": [
+    {
+      "path": "/api/keepalive",
+      "schedule": "0 9 * * *"
+    }
+  ]
+}
+```
+
+Also set a strong, random `CRON_SECRET` in the Vercel project's **Production**
+environment variables. The endpoint makes one read-only request for a
+published post using the public key and existing row-level security policy;
+it does not use the service-role key. Vercel sends the secret in the
+`Authorization` header. Cron invocations use Vercel Function resources.
+Vercel cron jobs run only for production deployments. Hobby allows at most one
+invocation per day, with up to 59 minutes of timing variation. See Vercel's
 [cron usage and pricing](https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing).
 
 This may provide enough activity to avoid Supabase Free's inactivity pause, but
@@ -133,6 +143,12 @@ npx supabase stop
 
 `db reset` deletes and rebuilds the **local** Supabase database from the
 repository migrations and seed file. Do not run it against a remote project.
+The seed file adds three placeholder author profiles and three generic
+published posts for local preview only. It does not create usable login
+credentials and should not be applied to a populated or production project.
+Remove or replace `supabase/seed.sql` if you do not want demo records in your
+database.
+
 These tests exercise the signup profile trigger, username uniqueness and
 immutability, owner access to drafts, and admin access to published posts and
 category corrections. They also verify that published-post mentions notify
@@ -154,7 +170,7 @@ has an account.
 
 ## Before deploying your customized app
 
-- Replace Starfish/sample copy, categories, links, and other branding.
+- Replace sample copy, categories, links, and other branding.
 - Review every Supabase migration, RLS policy, storage policy, and admin
   operation; test access with separate accounts.
 - Set Auth redirect URLs for your deployed domain.
@@ -167,5 +183,5 @@ has an account.
 
 ## License
 
-The repository does not currently define a distribution license. Confirm and
-include the intended license before selling or redistributing the template.
+This repository is distributed under the MIT License. See [LICENSE](./LICENSE)
+for the full terms.

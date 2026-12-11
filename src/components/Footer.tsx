@@ -13,13 +13,11 @@ export default function Footer() {
               href="/"
               className="text-2xl font-black tracking-tight text-foreground transition-colors hover:text-accent"
             >
-              <span>Star</span>
-              <span className="text-accent">fish</span>
+              <span>Editorial</span>
             </Link>
             <p className="text-sm font-medium leading-6 text-text-muted">
-              A sample editorial application built with Next.js, Supabase, and
-              Tiptap. Replace the sample branding and configure your own
-              services before deployment.
+              A sample publishing app built with Next.js, Supabase, and Tiptap.
+              Customize it and connect your own services before launch.
             </p>
           </div>
 
@@ -77,8 +75,8 @@ export default function Footer() {
 
         <div className="mt-10 border-t border-text-muted/10 pt-5 text-xs font-medium leading-5 text-text-muted">
           <p>
-            &copy; {currentYear} Starfish sample application. Update this footer
-            for your product before deployment.
+            &copy; {currentYear} Editorial starter. Customize this footer for
+            your product before launch.
           </p>
         </div>
       </div>

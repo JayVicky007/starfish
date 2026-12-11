@@ -67,8 +67,8 @@ export default async function BlogPostPage({ params }: PageProps) {
   }
 
   const authorName = post.author?.display_name ||
-    (post.author?.username ? `@${post.author.username}` : "Platform Developer");
-  const currentTopic = topicLabels[post.category] || "General Technical";
+    (post.author?.username ? `@${post.author.username}` : "Author");
+  const currentTopic = topicLabels[post.category] || "General";
   const currentAuthor = {
     username: profile?.username ?? null,
     display_name: profile?.display_name ?? user?.user_metadata?.display_name ?? null,
@@ -78,7 +78,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     <main className="min-h-screen bg-background px-6 py-12 text-foreground sm:py-16">
       <article className="mx-auto max-w-3xl">
         <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-text-muted transition-colors hover:text-accent">
-          ← Back to Engineering Hub
+          ← All articles
         </Link>
         
         <div className="mt-10 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-accent">

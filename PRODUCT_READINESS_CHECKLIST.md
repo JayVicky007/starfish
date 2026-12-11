@@ -1,4 +1,4 @@
-# Starfish Product Readiness Checklist
+# Editorial Starter Product Readiness Checklist
 
 This checklist is based on the current repository and the manual checks reported
 so far. A feature marked implemented is not automatically production-verified.
@@ -33,7 +33,7 @@ recreating that project or deployment.
 
 | Area | Status | What exists / what remains |
 |---|---|---|
-| Marketplace-ready template packaging | Partial | Buyer-facing setup and scope documentation is now clearer. Demo data, release packaging, license, and marketplace requirements still need validation. |
+| Marketplace-ready template packaging | Partial | Buyer-facing setup and scope documentation is now clearer. A demo seed and MIT license are included; release packaging and marketplace requirements still need validation. |
 | Domain-neutral identity | Partial | The homepage, metadata, footer, login, and development navbar sandbox use editorial/sample content. Admin category correction and the active post flows now use generic categories; the legacy `media_type` column remains synchronized for upgrade compatibility. Branding is not yet configurable. |
 | Email/password authentication | Partial | Signup, login, confirmation callback, and password reset request/update flows exist. Signup, email confirmation, password recovery, and session behavior were tested on staging. Sessions persist through token refresh unless a maximum lifetime or inactivity timeout is configured. Signup/reset responses avoid exposing whether an email is registered. |
 | Creator profiles | Implemented | Profile editing, unique usernames chosen at signup, and avatar/cover images exist. Usernames are immutable after account creation; display names remain editable. Device uploads use Supabase Storage; the avatars bucket migration was added after the reported missing-bucket issue. |
@@ -121,7 +121,7 @@ does not rely on manual database edits or undocumented provider settings.
   providing real credentials.
 - [x] Provide safe example configuration and a clean, step-by-step installation
   path that works for a buyer who has never used this repository.
-- [ ] Include a demo/reset path or sample content strategy that does not ship
+- [x] Include a demo/reset path or sample content strategy that does not ship
   real secrets or depend on the author's live Supabase project.
 - [x] Add automated database tests to CI alongside type-check and production
   build.

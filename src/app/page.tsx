@@ -28,7 +28,7 @@ export default function HomePage() {
       <section className="relative isolate px-6 py-24 sm:py-32 lg:px-8">
         <div className="mx-auto max-w-4xl text-center">
           <p className="inline-flex items-center rounded-full border border-accent/30 bg-accent/5 px-4 py-1.5 text-xs font-semibold tracking-wide text-accent">
-            Starfish · Editorial starter
+            Editorial starter
           </p>
           <h1 className="mt-8 bg-gradient-to-b from-foreground to-foreground/70 bg-clip-text text-5xl font-black tracking-tight text-transparent sm:text-6xl md:text-7xl">
             A practical starting point for your next publication

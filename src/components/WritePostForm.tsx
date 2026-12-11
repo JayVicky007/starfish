@@ -63,7 +63,7 @@ export default function WritePostForm({ authorId, initialPost }: { authorId: str
       }),
       Underline,
       TextAlign.configure({ types: ["heading", "paragraph"] }),
-      Placeholder.configure({ placeholder: "Write your technical masterpiece..." }),
+      Placeholder.configure({ placeholder: "Start writing your article..." }),
       Image.configure({ HTMLAttributes: { class: "rounded-xl border border-text-muted/15 my-6 max-w-full mx-auto block shadow-md" } }),
       CodeBlock.configure({ HTMLAttributes: { class: "rounded-xl border border-text-muted/20 bg-background p-4 font-mono text-sm text-emerald-400 overflow-x-auto my-6 block relative select-text whitespace-pre" } }),
     ],

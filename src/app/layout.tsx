@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Starfish | Editorial Starter",
+  title: "Editorial Starter",
   description:
     "An example editorial application starter built with Next.js, Supabase, and Tiptap.",
 };

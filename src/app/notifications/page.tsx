@@ -61,21 +61,21 @@ export default async function NotificationsPage() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-text-muted/10 pb-4">
           <div className="space-y-1">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent flex items-center gap-1.5">
-              <ShieldAlert size={12} /> Starfish Creator Ecosystem
+              <ShieldAlert size={12} /> Notifications
             </p>
             <h1 className="text-3xl font-black tracking-tight sm:text-4xl flex items-center gap-2">
-              <Inbox className="h-6 w-6 text-accent" /> Activity Notifications
+              <Inbox className="h-6 w-6 text-accent" /> Activity
             </h1>
           </div>
           <span className={`rounded-xl px-3 py-1 text-xs font-semibold ${unreadCount === 0 ? "bg-surface text-text-muted" : "bg-accent/10 text-accent border border-accent/20 animate-pulse"}`}>
-            {unreadCount === 0 ? "Inbox Clear" : `${unreadCount} Unread Broadcast`}
+            {unreadCount === 0 ? "Inbox clear" : `${unreadCount} unread`}
           </span>
         </div>
 
         <p className="text-sm text-text-muted font-medium">
           {unreadCount === 0
-            ? "You are completely caught up with your editorial workflow channels."
-            : `You have ${unreadCount} pending community workspace action ${unreadCount === 1 ? "alert" : "alerts"}.`}
+            ? "You’re all caught up."
+            : `You have ${unreadCount} unread ${unreadCount === 1 ? "notification" : "notifications"}.`}
         </p>
 
         <MentionNotifications initialNotifications={notifications} />

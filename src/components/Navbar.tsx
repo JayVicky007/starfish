@@ -185,14 +185,14 @@ export default function Navbar() {
         {/* Left Section: Brand & Desktop Taxonomy Links */}
         <div className="flex items-center gap-8 flex-1 min-w-0">
           <Link href="/" className="text-2xl font-black tracking-tight text-foreground transition-colors hover:text-accent md:text-3xl shrink-0">
-            <span>Star</span><span className="text-accent">fish</span>
+            <span>Editorial</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-text-muted">
-            <TopicDropdownMenu label="Knowledge Base" menuId="desktop-topic-menu" />
+            <TopicDropdownMenu label="Topics" menuId="desktop-topic-menu" />
             <Link href="/blog" className="transition-colors hover:text-accent">All Articles</Link>
             {isAdmin && (
-              <Link href="/admin" className="transition-colors hover:text-accent text-accent">Admin Portal</Link>
+              <Link href="/admin" className="transition-colors hover:text-accent text-accent">Admin</Link>
             )}
           </nav>
         </div>
@@ -232,7 +232,7 @@ export default function Navbar() {
                 <div role="menu" className="absolute right-0 top-full z-50 mt-1 flex w-56 flex-col gap-1 rounded-2xl border border-text-muted/15 bg-surface p-2 text-sm font-medium text-foreground shadow-xl invisible opacity-0 translate-y-1 group-hover/user-menu:visible group-hover/user-menu:opacity-100 group-hover/user-menu:translate-y-0 transition-all duration-150 ease-out">
                   <Link href="/profile" className="flex items-center gap-2.5 rounded-xl px-3 py-2 hover:bg-accent/10 hover:text-accent">
                     <User className="h-4 w-4 shrink-0 opacity-70" />
-                    <span>My Workspace</span>
+                    <span>Profile</span>
                   </Link>
                   <Link href="/write" className="flex items-center gap-2.5 rounded-xl px-3 py-2 hover:bg-accent/10 hover:text-accent">
                     <PenSquare className="h-4 w-4 opacity-70" />
@@ -270,7 +270,7 @@ export default function Navbar() {
           <nav className="flex flex-col p-4 gap-2 font-semibold text-foreground">
             <div className="border-b border-text-muted/10 pb-2">
               <div className="flex flex-col gap-2 py-2">
-                <span className="text-xs uppercase tracking-wider text-text-muted font-bold px-1">Categories Matrix</span>
+                <span className="text-xs uppercase tracking-wider text-text-muted font-bold px-1">Topics</span>
                 {topicLinks.map((topic) => (
                   <Link key={topic.href} href={topic.href} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm hover:bg-accent/10">
                     {topic.icon}
@@ -281,26 +281,26 @@ export default function Navbar() {
             </div>
 
             <Link href="/blog" onClick={() => setMobileMenuOpen(false)} className="py-3 border-b border-text-muted/10 text-sm hover:text-accent transition-colors">
-              All Articles Index
+              All articles
             </Link>
             {isAdmin && (
               <Link href="/admin" onClick={() => setMobileMenuOpen(false)} className="py-3 border-b border-text-muted/10 text-sm text-accent transition-colors">
-                Admin Secure Dashboard
+                Admin
               </Link>
             )}
 
             {userEmail ? (
               <div className="flex flex-col gap-2 pt-2">
-                <div className="text-xs text-text-muted uppercase tracking-wider px-1 font-bold">Creator Suite</div>
+                <div className="text-xs text-text-muted uppercase tracking-wider px-1 font-bold">Account</div>
                 <Link href="/profile" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2 rounded-xl bg-background px-3 py-2.5 text-sm">
                   <User size={16} />
-                  <span>My Workspace</span>
+                  <span>Profile</span>
                 </Link>
-                <Link href="/write" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2 rounded-xl bg-background px-3 py-2.5 text-sm"><PenSquare size={16} /><span>Deploy Publication</span></Link>
-                <button type="button" onClick={handleSignOut} className="flex items-center gap-2 rounded-xl px-3 py-2.5 bg-rose-500/10 text-rose-400 text-sm text-left w-full mt-1"><LogOut size={16} /><span>Sign Out Baseline</span></button>
+                <Link href="/write" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2 rounded-xl bg-background px-3 py-2.5 text-sm"><PenSquare size={16} /><span>Write an article</span></Link>
+                <button type="button" onClick={handleSignOut} className="flex items-center gap-2 rounded-xl px-3 py-2.5 bg-rose-500/10 text-rose-400 text-sm text-left w-full mt-1"><LogOut size={16} /><span>Sign out</span></button>
               </div>
             ) : (
-              <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="mt-2 text-center rounded-xl bg-accent py-3 text-sm font-bold text-slate-950 transition-colors">Sign In to Dashboard</Link>
+              <Link href="/login" onClick={() => setMobileMenuOpen(false)}               className="mt-2 text-center rounded-xl bg-accent py-3 text-sm font-bold text-slate-950 transition-colors">Sign in</Link>
             )}
           </nav>
         </div>

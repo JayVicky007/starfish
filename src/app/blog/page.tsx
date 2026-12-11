@@ -1,6 +1,3 @@
-// ==========================================================================
-// (Interactive Sector Matrix Grid)
-// ==========================================================================
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, BookOpen, MessageSquare, Terminal } from "lucide-react";
@@ -10,7 +7,7 @@ import { getPublishedPostsPage, type BlogPost } from "@/utils/blogService";
 const POSTS_PER_PAGE = 9;
 
 export const topicLabels: Record<string, string> = {
-  all: "All Systems",
+  all: "All",
   saas: "SaaS & Architecture",
   ai: "AI & Automation",
   devops: "DevOps & Infosec",
@@ -46,7 +43,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
     totalPages = result.totalPages;
     currentUserId = result.currentUserId;
   } catch (error) {
-    errorMessage = error instanceof Error ? error.message : "Unable to load engineering publications.";
+    errorMessage = error instanceof Error ? error.message : "Unable to load articles.";
   }
 
   return (
@@ -54,15 +51,14 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
       <header className="mx-auto max-w-7xl border-b border-text-muted/10 pb-8">
         <div className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/5 px-3 py-1 text-xs font-semibold text-trending-text dark:text-accent">
           <BookOpen className="h-3.5 w-3.5" />
-          <span>Starfish Knowledge Base</span>
+          <span>Latest articles</span>
         </div>
-        <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">Engineering & Strategy</h1>
+        <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">Browse articles</h1>
         <p className="mt-3 max-w-2xl text-base text-text-muted">
-          Deep dives into software architecture, automated workflows, secure infrastructures, and design mechanics.
+          Read and share ideas, guides, and updates from your community.
         </p>
 
-        {/* Premium Corporate Selection Badges Grid Layer */}
-        <nav aria-label="Topic Navigation System" className="mt-8 flex flex-wrap gap-2">
+        <nav aria-label="Topics" className="mt-8 flex flex-wrap gap-2">
           {Object.entries(topicLabels).map(([key, label]) => {
             const isActive = activeTopic === key;
             const queryUrl = key === "all" ? "/blog" : `/blog?topic=${key}`;
@@ -88,14 +84,14 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
           <p role="alert" className="rounded-2xl border border-rose-400/30 bg-rose-500/10 p-5 text-rose-500 font-semibold">{errorMessage}</p>
         ) : posts.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-text-muted/20 p-12 text-center text-sm text-text-muted font-medium">
-            No published engineering modules available inside this scope directory yet.
+            No articles published yet.
           </div>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => {
               const authorName = post.author?.display_name ||
-                (post.author?.username ? `@${post.author.username}` : "Platform Developer");
-              const currentTopic = topicLabels[post.category] || "General Technical";
+                (post.author?.username ? `@${post.author.username}` : "Author");
+              const currentTopic = topicLabels[post.category] || "General";
               
               return (
                 <article key={post.id} className="group relative flex flex-col justify-between rounded-2xl border border-text-muted/15 bg-surface p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-md">
@@ -110,7 +106,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                         <Terminal size={12} />
                         {currentTopic}
                       </span>
-                      {post.is_pinned && <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[10px]">Pinned Baseline</span>}
+                      {post.is_pinned && <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[10px]">Pinned</span>}
                     </div>
                     
                     <h2 className="mt-4 text-xl font-black tracking-tight text-foreground transition-colors group-hover:text-accent">
@@ -151,14 +147,14 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
         )}
 
         {!errorMessage && totalPages > 1 && (
-          <nav aria-label="Pagination Control System" className="mt-12 flex items-center justify-between border-t border-text-muted/10 pt-6">
-            <p className="text-xs font-semibold text-text-muted">Index View {currentPage} of {totalPages}</p>
+          <nav aria-label="Pagination" className="mt-12 flex items-center justify-between border-t border-text-muted/10 pt-6">
+            <p className="text-xs font-semibold text-text-muted">Page {currentPage} of {totalPages}</p>
             <div className="flex items-center gap-1.5">
-              <Link href={currentPage === 2 ? `/blog${activeTopic !== "all" ? `?topic=\${activeTopic}` : ""}` : `/blog?page=${currentPage - 1}${activeTopic !== "all" ? `&topic=\${activeTopic}` : ""}`} className={`inline-flex h-9 items-center gap-1 rounded-xl border border-text-muted/15 px-3 text-xs font-semibold transition-colors ${currentPage === 1 ? "pointer-events-none opacity-40" : "hover:bg-accent/10 hover:text-accent"}`}>
-                <ChevronLeft className="h-3.5 w-3.5" /> Previous Matrix
+              <Link href={currentPage === 2 ? `/blog${activeTopic !== "all" ? `?topic=${activeTopic}` : ""}` : `/blog?page=${currentPage - 1}${activeTopic !== "all" ? `&topic=${activeTopic}` : ""}`} className={`inline-flex h-9 items-center gap-1 rounded-xl border border-text-muted/15 px-3 text-xs font-semibold transition-colors ${currentPage === 1 ? "pointer-events-none opacity-40" : "hover:bg-accent/10 hover:text-accent"}`}>
+                <ChevronLeft className="h-3.5 w-3.5" /> Previous
               </Link>
-              <Link href={`/blog?page=${currentPage + 1}${activeTopic !== "all" ? `&topic=\${activeTopic}` : ""}`} className={`inline-flex h-9 items-center gap-1 rounded-xl border border-text-muted/15 px-3 text-xs font-semibold transition-colors ${currentPage === totalPages ? "pointer-events-none opacity-40" : "hover:bg-accent/10 hover:text-accent"}`}>
-                Next Cluster <ChevronRight className="h-3.5 w-3.5" />
+              <Link href={`/blog?page=${currentPage + 1}${activeTopic !== "all" ? `&topic=${activeTopic}` : ""}`} className={`inline-flex h-9 items-center gap-1 rounded-xl border border-text-muted/15 px-3 text-xs font-semibold transition-colors ${currentPage === totalPages ? "pointer-events-none opacity-40" : "hover:bg-accent/10 hover:text-accent"}`}>
+                Next <ChevronRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </nav>

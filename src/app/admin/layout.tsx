@@ -30,14 +30,14 @@ export default async function AdminLayout({ children }: { children: ReactNode })
               <ShieldCheck className="text-accent h-8 w-8 mt-0.5 shrink-0" />
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent flex items-center gap-1.5">
-                  <Terminal size={12} /> Starfish · Core Portal
+                  <Terminal size={12} /> Admin
                 </p>
                 <h1 className="mt-1 text-3xl font-black tracking-tight text-foreground">
                   <Link href="/admin" className="transition-colors hover:text-accent">
                     Admin Workspace
                   </Link>
                 </h1>
-                <p className="mt-1 text-xs font-medium text-text-muted">Execute granular administrative overrides and moderate platform pipelines.</p>
+                <p className="mt-1 text-xs font-medium text-text-muted">Manage members, posts, and reports.</p>
               </div>
             </div>
             <Link 

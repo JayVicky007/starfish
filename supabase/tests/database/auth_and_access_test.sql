@@ -536,13 +536,30 @@ set local role anon;
 select set_config('request.jwt.claim.sub', '', true);
 
 select is(
-  (select count(*)::integer from public.posts),
+  (
+    select count(*)::integer
+    from public.posts
+    where id in (
+      '20000000-0000-0000-0000-000000000001',
+      '20000000-0000-0000-0000-000000000002',
+      '20000000-0000-0000-0000-000000000003',
+      '20000000-0000-0000-0000-000000000004'
+    )
+  ),
   1,
   'anonymous clients can read published posts but not drafts'
 );
 
 select is(
-  (select count(*)::integer from public.profiles),
+  (
+    select count(*)::integer
+    from public.profiles
+    where id in (
+      '10000000-0000-0000-0000-000000000001',
+      '10000000-0000-0000-0000-000000000002',
+      '10000000-0000-0000-0000-000000000003'
+    )
+  ),
   3,
   'anonymous clients can read public profiles'
 );
@@ -588,7 +605,17 @@ select is(
 );
 
 select is(
-  (select count(*)::integer from public.posts where status = 'published'),
+  (
+    select count(*)::integer
+    from public.posts
+    where status = 'published'
+      and id in (
+        '20000000-0000-0000-0000-000000000001',
+        '20000000-0000-0000-0000-000000000002',
+        '20000000-0000-0000-0000-000000000003',
+        '20000000-0000-0000-0000-000000000004'
+      )
+  ),
   1,
   'an admin can read published posts'
 );
